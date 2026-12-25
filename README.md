@@ -29,12 +29,12 @@ Python, Django, HTML, CSS, JavaScript, SQLite, requests, python-dotenv, textbee
 ## Testing Results
 | Test case | Result |
 |---|---|
-| Valid number and message | |
-| Empty phone number | |
-| Empty message | |
-| Invalid number | |
-| Wrong API key | |
-| No internet | |
+| Valid number and message | Passed: message submitted to textbee |
+| Empty phone number | Passed: form asked to fill out the field |
+| Empty message | Passed: form asked to fill out the field |
+| Invalid number | Passed: showed the correct number format |
+| Wrong API key | Passed: showed "Invalid API credentials. |
+| No internet | Passed: showed "Cannot reach the SMS provider. |
 
 ## Known Limitations
 - Delivery status is not tracked
