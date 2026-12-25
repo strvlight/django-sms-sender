@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMS Sender</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #eef1f5; color: #1f2937; }
+    header { background: #14284b; color: white; padding: 18px; text-align: center; font-size: 20px; font-weight: 600; }
+    main { max-width: 480px; margin: 40px auto; background: white; padding: 32px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 4px; font-size: 22px; color: #14284b; }
+    .sub { margin: 0 0 24px; color: #6b7280; font-size: 14px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+    input[type=text], textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    textarea { height: 120px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid #1e3a6e; }
+    button { width: 100%; padding: 12px; background: #14284b; color: white; border: 0; border-radius: 6px; font-size: 15px; cursor: pointer; }
+    button:hover { background: #1e3a6e; }
+    .alert { padding: 10px 12px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; background: #eef2ff; border-left: 4px solid #1e3a6e; }
+    .errorlist { color: #b91c1c; font-size: 13px; padding-left: 18px; }
+    #count { display: block; text-align: right; color: #6b7280; font-size: 12px; margin: -8px 0 12px; }
+  </style>
+</head>
+<body>
+  <header>SMS Messaging System</header>
+  <main>
+    <h1>Send SMS</h1>
+    <p class="sub">Enter a Philippine mobile number and your message.</p>
+    {% for m in messages %}<div class="alert">{{ m }}</div>{% endfor %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <span id="count">0 / 160</span>
+      <button type="submit">Send SMS</button>
+    </form>
+    <h1 style="margin-top:28px">Recent Messages</h1>
+{% for log in logs %}
+  <p><strong>{{ log.phone }}</strong> ({{ log.status }})<br>
+  {{ log.message }}<br>
+  <small>{{ log.created|date:"M d, Y h:i A" }}</small></p>
+{% empty %}
+  <p>No messages yet.</p>
+{% endfor %}
+  </main>
+  <script>
+    const box = document.getElementById("id_message");
+    const count = document.getElementById("count");
+    function update() { count.textContent = box.value.length + " / 160"; }
+    box.addEventListener("input", update);
+    update();
+  </script>
+</body>
+</html>
