@@ -6,53 +6,58 @@
   <title>SMS Sender</title>
   <style>
     * { box-sizing: border-box; }
-body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; color: #1f2937; }
-header { background: #14284b; color: #fff; padding: 16px; text-align: center; font-size: 18px; font-weight: 600; border-bottom: 3px solid #b08d3c; }
-main { max-width: 640px; margin: 32px auto; background: #fff; padding: 32px; border: 1px solid #dde2e8; border-radius: 6px; }
-h1, h2 { color: #14284b; font-size: 20px; margin: 0 0 4px; }
-h2 { margin: 32px 0 12px; padding-top: 24px; border-top: 1px solid #dde2e8; }
-.sub { margin: 0 0 24px; color: #6b7280; font-size: 14px; }
-label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
-input[type=text], textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: inherit; }
-textarea { height: 110px; resize: none; }
-input:focus, textarea:focus { outline: 2px solid #1e3a6e; }
-button { width: 100%; padding: 12px; background: #14284b; color: #fff; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; }
-button:hover { background: #1e3a6e; }
-#count { display: block; text-align: right; color: #6b7280; font-size: 12px; margin: -8px 0 12px; }
-.alert { padding: 10px 12px; margin-bottom: 16px; font-size: 14px; background: #f0fdf4; border-left: 4px solid #15803d; }
-.alert.error { background: #fef2f2; border-left-color: #b91c1c; }
-.errorlist { color: #b91c1c; font-size: 13px; padding-left: 18px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; overflow-wrap: anywhere; }
-th { background: #f4f6f8; color: #14284b; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; color: #1f2937; }
+    header { background: #14284b; color: #fff; padding: 16px; text-align: center; font-size: 18px; font-weight: 600; border-bottom: 3px solid #b08d3c; }
+    main { width: 92%; max-width: 1000px; margin: 32px auto; }
+    section { background: #fff; padding: 32px; margin-bottom: 24px; border: 1px solid #dde2e8; border-radius: 6px; }
+    h2 { margin: 0 0 4px; color: #14284b; font-size: 20px; }
+    .sub { margin: 0 0 24px; color: #6b7280; font-size: 14px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+    input[type=text], textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: inherit; }
+    textarea { height: 110px; resize: none; }
+    input:focus, textarea:focus { outline: 2px solid #1e3a6e; }
+    button { width: 100%; padding: 12px; background: #14284b; color: #fff; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; }
+    button:hover { background: #1e3a6e; }
+    #count { display: block; text-align: right; color: #6b7280; font-size: 12px; margin: -8px 0 12px; }
+    .alert { padding: 10px 12px; margin-bottom: 16px; background: #f0fdf4; border-left: 4px solid #15803d; font-size: 14px; }
+    .alert.error { background: #fef2f2; border-left-color: #b91c1c; }
+    .errorlist { color: #b91c1c; font-size: 13px; padding-left: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e7eb; overflow-wrap: anywhere; }
+    th { background: #f4f6f8; color: #14284b; }
   </style>
 </head>
 <body>
   <header>SMS Messaging System</header>
   <main>
-    <h1>Send SMS</h1>
-    <p class="sub">Enter a Philippine mobile number and your message.</p>
-    {% for m in messages %}<div class="alert">{{ m }}</div>{% endfor %}
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <span id="count">0 / 160</span>
-      <button type="submit">Send SMS</button>
-    </form>
-    <h2>Recent Messages</h2>
-<table>
-  <tr><th>Recipient</th><th>Message</th><th>Status</th><th>Date</th></tr>
-  {% for log in logs %}
-  <tr>
-    <td>{{ log.phone }}</td>
-    <td>{{ log.message }}</td>
-    <td>{{ log.status }}</td>
-    <td>{{ log.created|date:"M d, h:i A" }}</td>
-  </tr>
-  {% empty %}
-  <tr><td colspan="4">No messages yet.</td></tr>
-  {% endfor %}
-</table>
+    <section>
+      <h2>Send SMS</h2>
+      <p class="sub">Enter a Philippine mobile number and your message.</p>
+      {% for m in messages %}<div class="alert {{ m.tags }}">{{ m }}</div>{% endfor %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <span id="count">0 / 160</span>
+        <button type="submit">Send SMS</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Recent Messages</h2>
+      <table>
+        <tr><th>Recipient</th><th>Message</th><th>Status</th><th>Date</th></tr>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.phone }}</td>
+          <td>{{ log.message }}</td>
+          <td>{{ log.status }}</td>
+          <td>{{ log.created|date:"M d, h:i A" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No messages yet.</td></tr>
+        {% endfor %}
+      </table>
+    </section>
   </main>
   <script>
     const box = document.getElementById("id_message");
